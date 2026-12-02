@@ -1,0 +1,83 @@
+// Lara Fotografías · interacción mínima, sin dependencias.
+
+// TODO: sustituir por el correo real de Lara antes de publicar.
+const CONTACT_EMAIL = "";
+
+(() => {
+  // Cabecera con fondo al hacer scroll
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Menú móvil
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-nav]");
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    toggle.querySelector(".sr-only").textContent = open ? "Cerrar menú" : "Abrir menú";
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+
+  // Los enlaces "Reservar X" preseleccionan la sesión en el formulario
+  document.querySelectorAll("[data-session]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const radio = document.querySelector(`input[name="sesion"][value="${link.dataset.session}"]`);
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Formulario: abre el cliente de correo con la consulta redactada
+  const form = document.querySelector("[data-form]");
+  const status = document.querySelector("[data-status]");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const required = ["nombre", "email"];
+    let ok = true;
+    required.forEach((name) => {
+      const input = form.elements[name];
+      const valid = input.value.trim() !== "" && input.checkValidity();
+      input.setAttribute("aria-invalid", String(!valid));
+      if (!valid) ok = false;
+    });
+    if (!data.get("sesion")) ok = false;
+    if (!ok) {
+      status.textContent = "Revisa tu nombre, email y el tipo de sesión, por favor.";
+      return;
+    }
+    if (!CONTACT_EMAIL) {
+      status.textContent = "El formulario aún no tiene correo configurado. Mientras tanto, escríbeme por Instagram: @_larafotografias_";
+      return;
+    }
+    const body = [
+      `Nombre: ${data.get("nombre")}`,
+      `Email: ${data.get("email")}`,
+      `Sesión: ${data.get("sesion")}`,
+      `Fecha aproximada: ${data.get("fecha") || "sin definir"}`,
+      "",
+      data.get("mensaje") || "",
+    ].join("\n");
+    const subject = `Consulta sesión ${data.get("sesion")}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = "¡Gracias! Se abrirá tu correo con la consulta lista para enviar.";
+  });
+
+  // Año del footer
+  const year = document.querySelector("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Aparición suave al entrar en pantalla
+  const targets = document.querySelectorAll(".section-head, .session, .step, .g, .faq details, .form, .hl");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    targets.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  }
+})();

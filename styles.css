@@ -43,7 +43,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-  .ribbon-track { animation: none; }
+
 }
 
 body {
@@ -231,12 +231,6 @@ em { font-style: italic; }
   border: 8px solid var(--white); box-shadow: 0 24px 50px -24px rgb(120 60 75 / .5);
 }
 .hero-mini img { filter: grayscale(1) contrast(1.05); }
-.hero-sage {
-  position: absolute; right: -4%; bottom: 6%; width: 26%; aspect-ratio: 1; border-radius: 50%;
-  background: var(--sage); display: grid; place-items: center;
-  box-shadow: 0 0 0 6px var(--white), 0 0 0 7px rgb(95 122 92 / .25);
-}
-.hero-sage svg { width: 72%; }
 .hero-badge {
   position: absolute; width: clamp(96px, 10vw, 136px); left: 4%; top: 6%;
   filter: drop-shadow(0 10px 24px rgb(120 60 75 / .18));
@@ -264,21 +258,6 @@ em { font-style: italic; }
 .scroll-cue:hover { color: var(--rose-deep); }
 .scroll-line { width: 1px; height: 44px; background: linear-gradient(var(--rose-deep), transparent); transform-origin: top; animation: cue 2.2s var(--ease) infinite; }
 @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-
-/* Cinta de sesiones */
-.ribbon { background: var(--rose); border-block: 1px solid rgb(163 84 104 / .18); overflow: hidden; padding: 18px 0; }
-.ribbon-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.ribbon:hover .ribbon-track { animation-play-state: paused; }
-.ribbon-group { list-style: none; margin: 0; padding: 0; display: flex; }
-.ribbon-group a {
-  display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; text-decoration: none; color: var(--ink);
-  font: 600 clamp(1.1rem, 1vw + .8rem, 1.5rem)/1 var(--f-caps); letter-spacing: .22em; text-transform: uppercase;
-  transition: color .25s var(--ease);
-}
-.ribbon-group a:hover { color: var(--rose-deep); }
-.ribbon-ico { width: 40px; height: 40px; }
-.ribbon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px var(--ink); }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Placeholders de foto ---------- */
 .placeholder {
@@ -498,9 +477,6 @@ em { font-style: italic; }
 }
 @media (max-width: 640px) {
   .hero-title { font-size: clamp(2.9rem, 13vw, 4rem); }
-  .hero-sage { right: 0; }
-  .ribbon-group a { padding: 0 18px; }
-  .ribbon-ico { width: 30px; height: 30px; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; gap: var(--s2); }
   .g-wide { grid-column: span 2; }
   .gallery .g:last-child { grid-column: span 2; grid-row: span 1; }

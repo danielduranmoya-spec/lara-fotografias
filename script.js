@@ -70,14 +70,44 @@ const CONTACT_EMAIL = "hola@ejemplo.com";
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Aparición suave al entrar en pantalla
-  const targets = document.querySelectorAll(".section-head, .session, .step, .g, .faq details, .form, .hl");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Aparición al entrar en pantalla (texto sube, fotos se descubren)
+  if ("IntersectionObserver" in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    targets.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+    const stagger = (selector, extra = "") => {
+      document.querySelectorAll(selector).forEach((el, i, all) => {
+        const siblings = [...el.parentElement.children].filter((c) => c.matches(selector));
+        const idx = siblings.indexOf(el);
+        el.style.setProperty("--i", idx);
+        el.style.transitionDelay = `${Math.min(idx, 6) * 90}ms`;
+        el.classList.add("reveal");
+        if (extra) el.classList.add(extra);
+        io.observe(el);
+      });
+    };
+    stagger(".section-head, .session-body, .contact-copy, .form, .more-feature");
+    stagger(".step");
+    stagger(".faq details");
+    stagger(".more-list li:not(.more-feature)");
+    stagger(".session-media, .g", "reveal--img");
+  }
+
+  // Parallax suave en las piezas del hero
+  const layers = [...document.querySelectorAll("[data-parallax]")];
+  if (layers.length && !reduce) {
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        layers.forEach((el) => { el.style.translate = `0 ${(y * parseFloat(el.dataset.parallax)).toFixed(1)}px`; });
+      }
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   }
 })();

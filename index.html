@@ -104,30 +104,40 @@
 
     <!-- HERO -->
     <section id="inicio" class="hero">
+      <div class="hero-wash" aria-hidden="true">
+        <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+      </div>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Fotógrafa en Almendralejo</p>
-          <h1 class="display">
-            Los primeros días<br>
-            pasan <em>muy rápido.</em><br>
-            Las fotos se quedan.
+          <p class="eyebrow hero-in" style="--d:.1s">Fotógrafa en Almendralejo</p>
+          <h1 class="display hero-title">
+            <span class="line"><span class="hero-in" style="--d:.2s">Los primeros días</span></span>
+            <span class="line"><span class="hero-in" style="--d:.32s">pasan <em>muy rápido.</em></span></span>
+            <span class="line"><span class="hero-in" style="--d:.44s">Las fotos</span></span>
+            <span class="line"><span class="hero-in" style="--d:.56s">se quedan.</span></span>
           </h1>
-          <p class="lede">
-            Soy Lara, fotógrafa en Almendralejo. Newborn, maternidad y familias
-            en mi estudio, con luz suave, calma y mucho mimo. Recuerdos únicos
-            para toda la vida.
+          <p class="lede hero-in" style="--d:.75s">
+            Soy Lara. Newborn, maternidad y familias en mi estudio de Almendralejo,
+            con luz suave, calma y mucho mimo. Recuerdos únicos para toda la vida.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contacto">Consultar fechas</a>
+          <div class="hero-actions hero-in" style="--d:.9s">
+            <a class="btn btn-primary" href="#contacto">Reservar sesión</a>
             <a class="btn-link" href="#sesiones">Ver sesiones <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
         <div class="hero-art">
-          <div class="hero-frame">
+          <div class="hero-frame hero-in hero-in--photo" style="--d:.25s" data-parallax="-0.06">
             <div class="hero-photo photo"><img src="assets/fotos/newborn-trillizos-cesta.jpg" alt="Trillizos recién nacidos dormidos juntos en una cesta blanca" fetchpriority="high" decoding="async"></div>
           </div>
-          <div class="hero-badge">
+          <figure class="hero-mini photo hero-in hero-in--photo" style="--d:.6s" data-parallax="0.08">
+            <img src="assets/fotos/mama-y-bebe.jpg" alt="Madre besando a su bebé recién nacido, en blanco y negro" decoding="async">
+          </figure>
+          <div class="hero-sage hero-in" style="--d:.9s" aria-hidden="true" data-parallax="0.14">
+            <svg viewBox="0 0 100 100" class="line-ink"><use href="#g-newborn"/></svg>
+          </div>
+          <div class="hero-badge hero-in" style="--d:1s" aria-hidden="true">
             <svg viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="56" fill="url(#wash)" filter="url(#watercolor)"/>
               <path id="badge-arc" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" fill="none"/>
@@ -138,48 +148,36 @@
         </div>
       </div>
 
-      <!-- Destacados al estilo de los círculos de Instagram -->
-      <div class="wrap">
-        <ul class="highlights" aria-label="Tipos de sesión">
-          <li><a href="#newborn" class="hl">
-            <span class="hl-ring"><svg viewBox="0 0 100 100" class="hl-svg">
-              <circle cx="50" cy="50" r="48" fill="url(#wash)" filter="url(#watercolor)"/>
-              <use href="#g-newborn" class="line-ink" transform="translate(21 9) scale(.58)"/>
-              <path id="arc-1" d="M14 56a36 36 0 0 0 72 0" fill="none"/>
-              <text class="hl-label"><textPath href="#arc-1" startOffset="50%" text-anchor="middle">Newborn</textPath></text>
-            </svg></span>
-            <span class="sr-only">Newborn</span>
-          </a></li>
-          <li><a href="#maternidad" class="hl">
-            <span class="hl-ring"><svg viewBox="0 0 100 100" class="hl-svg">
-              <circle cx="50" cy="50" r="48" fill="url(#wash)" filter="url(#watercolor)"/>
-              <use href="#g-maternidad" class="line-ink" transform="translate(21 9) scale(.58)"/>
-              <path id="arc-2" d="M14 56a36 36 0 0 0 72 0" fill="none"/>
-              <text class="hl-label"><textPath href="#arc-2" startOffset="50%" text-anchor="middle">Maternidad</textPath></text>
-            </svg></span>
-            <span class="sr-only">Maternidad</span>
-          </a></li>
-          <li><a href="#estudio" class="hl">
-            <span class="hl-ring"><svg viewBox="0 0 100 100" class="hl-svg">
-              <circle cx="50" cy="50" r="48" fill="url(#wash)" filter="url(#watercolor)"/>
-              <use href="#g-estudio" class="line-ink" transform="translate(21 9) scale(.58)"/>
-              <path id="arc-3" d="M14 56a36 36 0 0 0 72 0" fill="none"/>
-              <text class="hl-label"><textPath href="#arc-3" startOffset="50%" text-anchor="middle">Estudio</textPath></text>
-            </svg></span>
-            <span class="sr-only">Estudio</span>
-          </a></li>
-          <li><a href="#smash-cake" class="hl">
-            <span class="hl-ring"><svg viewBox="0 0 100 100" class="hl-svg">
-              <circle cx="50" cy="50" r="48" fill="url(#wash)" filter="url(#watercolor)"/>
-              <use href="#g-smash" class="line-ink" transform="translate(21 9) scale(.58)"/>
-              <path id="arc-4" d="M14 56a36 36 0 0 0 72 0" fill="none"/>
-              <text class="hl-label"><textPath href="#arc-4" startOffset="50%" text-anchor="middle">Smash cake</textPath></text>
-            </svg></span>
-            <span class="sr-only">Smash cake</span>
-          </a></li>
+      <a class="scroll-cue hero-in" style="--d:1.2s" href="#sesiones" aria-label="Bajar a las sesiones">
+        <span>Desliza</span><span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Cinta de sesiones -->
+    <div class="ribbon" aria-label="Tipos de sesión">
+      <div class="ribbon-track">
+        <ul class="ribbon-group">
+          <li><a href="#newborn"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-newborn"/></svg><span>Newborn</span></a></li>
+          <li><a href="#maternidad"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-maternidad"/></svg><span>Maternidad</span></a></li>
+          <li><a href="#estudio"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-estudio"/></svg><span>Estudio</span></a></li>
+          <li><a href="#smash-cake"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-smash"/></svg><span>Smash cake</span></a></li>
+          <li><a href="#sesiones"><span class="ribbon-dot" aria-hidden="true"></span><span>Infantil</span></a></li>
+          <li><a href="#sesiones"><span class="ribbon-dot" aria-hidden="true"></span><span>Familias</span></a></li>
+          <li><a href="#sesiones"><span class="ribbon-dot" aria-hidden="true"></span><span>Comuniones</span></a></li>
+          <li><a href="#sesiones"><span class="ribbon-dot" aria-hidden="true"></span><span>Navidad</span></a></li>
+        </ul>
+        <ul class="ribbon-group" aria-hidden="true">
+          <li><a href="#newborn" tabindex="-1"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-newborn"/></svg><span>Newborn</span></a></li>
+          <li><a href="#maternidad" tabindex="-1"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-maternidad"/></svg><span>Maternidad</span></a></li>
+          <li><a href="#estudio" tabindex="-1"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-estudio"/></svg><span>Estudio</span></a></li>
+          <li><a href="#smash-cake" tabindex="-1"><svg viewBox="0 0 100 100" class="ribbon-ico line-ink" aria-hidden="true"><use href="#g-smash"/></svg><span>Smash cake</span></a></li>
+          <li><a href="#sesiones" tabindex="-1"><span class="ribbon-dot" aria-hidden="true"></span><span>Infantil</span></a></li>
+          <li><a href="#sesiones" tabindex="-1"><span class="ribbon-dot" aria-hidden="true"></span><span>Familias</span></a></li>
+          <li><a href="#sesiones" tabindex="-1"><span class="ribbon-dot" aria-hidden="true"></span><span>Comuniones</span></a></li>
+          <li><a href="#sesiones" tabindex="-1"><span class="ribbon-dot" aria-hidden="true"></span><span>Navidad</span></a></li>
         </ul>
       </div>
-    </section>
+    </div>
 
     <!-- SESIONES -->
     <section id="sesiones" class="section sessions">

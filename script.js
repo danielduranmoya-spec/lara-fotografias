@@ -1,7 +1,7 @@
 // Lara Fotografías · interacción mínima, sin dependencias.
 
-// TODO: sustituir por el correo real de Lara antes de publicar.
-const CONTACT_EMAIL = "";
+// Correo de prueba: sustituir por el real de Lara antes de publicar.
+const CONTACT_EMAIL = "hola@ejemplo.com";
 
 (() => {
   // Cabecera con fondo al hacer scroll

@@ -24,13 +24,11 @@ python3 -m http.server 8000
 Las fotos de `assets/fotos/` y los textos (Almendralejo, tipos de sesión, Navidad 2026)
 salen del Instagram de Lara. Las fotos están reducidas a 1600 px y comprimidas para web.
 
-## Pendiente antes de publicar
+## Datos de prueba (cambiar antes de publicar)
 
-- **Foto de maternidad.** En el Instagram no había ninguna reciente; la sección muestra la
-  ilustración de línea hasta que haya una (bloque `.placeholder` en `#maternidad`).
-- **Correo de contacto.** Rellena `CONTACT_EMAIL` en `script.js`; el formulario abrirá el
-  correo con la consulta redactada. Mientras esté vacío, invita a escribir por Instagram.
-- **Datos de contacto.** Sustituye `[correo electrónico pendiente]` y la dirección exacta del estudio.
+- Email `hola@ejemplo.com` (en `index.html` y en `CONTACT_EMAIL` de `script.js`).
+- Dirección `Calle Ejemplo 12, 06200 Almendralejo` y teléfono `600 000 000` en la sección de contacto.
+- La sesión de Maternidad usa la foto de mamá con bebé hasta tener una foto de embarazo.
 
 ## Publicar
 

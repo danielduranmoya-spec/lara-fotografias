@@ -19,16 +19,18 @@ Abre `index.html` en el navegador, o:
 python3 -m http.server 8000
 ```
 
+## Fotos y contenidos
+
+Las fotos de `assets/fotos/` y los textos (Almendralejo, tipos de sesión, Navidad 2026)
+salen del Instagram de Lara. Las fotos están reducidas a 1600 px y comprimidas para web.
+
 ## Pendiente antes de publicar
 
-- **Fotos reales.** Todos los bloques `.placeholder` (portada, sesiones y galería) llevan una
-  ilustración en lugar de foto. Sustituye cada uno por un `<img>` con las fotos de Lara
-  (por ejemplo en `fotos/`), con `alt` descriptivo y `loading="lazy"`.
+- **Foto de maternidad.** En el Instagram no había ninguna reciente; la sección muestra la
+  ilustración de línea hasta que haya una (bloque `.placeholder` en `#maternidad`).
 - **Correo de contacto.** Rellena `CONTACT_EMAIL` en `script.js`; el formulario abrirá el
   correo con la consulta redactada. Mientras esté vacío, invita a escribir por Instagram.
-- **Datos de contacto.** Sustituye `[correo electrónico pendiente]` y
-  `[dirección del estudio pendiente]` en la sección de contacto.
-- Revisa los textos de cada sesión y añade precios o packs si se quieren mostrar.
+- **Datos de contacto.** Sustituye `[correo electrónico pendiente]` y la dirección exacta del estudio.
 
 ## Publicar
 

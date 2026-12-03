@@ -93,6 +93,7 @@ const CONTACT_EMAIL = "hola@ejemplo.com";
     stagger(".section-head, .session-body, .contact-copy, .form, .more-feature");
     stagger(".step");
     stagger(".faq details");
+    stagger(".review");
     stagger(".more-list li:not(.more-feature)");
     stagger(".session-media, .g", "reveal--img");
   }

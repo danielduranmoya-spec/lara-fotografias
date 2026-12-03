@@ -27,7 +27,6 @@ salen del Instagram de Lara. Las fotos están reducidas a 1600 px y comprimidas 
 ## Datos de prueba (cambiar antes de publicar)
 
 - Email `hola@ejemplo.com` (en `index.html` y en `CONTACT_EMAIL` de `script.js`).
-- Dirección `Calle Ejemplo 12, 06200 Almendralejo` y teléfono `600 000 000` en la sección de contacto.
 - La sesión de Maternidad usa la foto de mamá con bebé hasta tener una foto de embarazo.
 
 ## Publicar
